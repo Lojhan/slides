@@ -1,0 +1,19 @@
+{
+  "name": "@slides/theme",
+  "version": "0.0.1",
+  "private": true,
+  "keywords": [
+    "slidev-theme"
+  ],
+  "slidev": {
+    "colorSchema": "both",
+    "highlighter": "shiki"
+  },
+  "exports": {
+    ".": "./styles/index.css",
+    "./setup/mermaid": "./setup/mermaid.ts"
+  },
+  "devDependencies": {
+    "@slidev/types": "^0.50.0"
+  }
+}

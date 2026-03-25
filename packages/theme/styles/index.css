@@ -1,0 +1,314 @@
+/**
+ * @slides/theme — global styles
+ *
+ * Brand palette — Lojhan Dev & Tech (Manual de Identidade Visual, Dez/2024)
+ * ──────────────────────────────────────────────────────────────────────────
+ *   Branco Lavanda  #EAF5FC   (light background)
+ *   Tangaroa        #121F2B   (dark background)
+ *   Verde Keppel    #56AE9E   (primary accent)
+ *   Azul Safira     #083968   (secondary accent / dark surface)
+ *
+ * Fonts: Outfit (headings) · Lato (body) — self-hosted from public/fonts/
+ *
+ * CSS custom properties can be overridden per-presentation by adding a
+ * <style> block in slides.md.
+ */
+
+/* ── Self-hosted fonts ──────────────────────────────────────────────── */
+/* Paths are relative to this CSS file so Vite resolves & bundles them  */
+@font-face {
+  font-family: "Outfit";
+  src: url("../public/fonts/Outfit/Outfit-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("../public/fonts/Lato/Lato-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Colour tokens ──────────────────────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --lojhan-lavanda: #eaf5fc; /* Branco Lavanda — light bg         */
+  --lojhan-tangaroa: #121f2b; /* Tangaroa       — dark bg          */
+  --lojhan-keppel: #56ae9e; /* Verde Keppel   — primary accent   */
+  --lojhan-safira: #083968; /* Azul Safira    — secondary accent */
+
+  /* Theme aliases — light mode (Lavanda bg) */
+  --slides-primary: var(--lojhan-keppel);
+  --slides-secondary: var(--lojhan-safira);
+  --slides-accent: var(--lojhan-keppel);
+
+  --slides-bg: var(--lojhan-lavanda);
+  --slides-surface: #d8eef8;
+  --slides-border: #b8d9ee;
+
+  --slides-text: var(--lojhan-tangaroa);
+  --slides-muted: #4a6a7d;
+
+  --slides-radius: 0.5rem;
+  --slides-font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --slides-font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --slides-font-mono: "Fira Code", "Cascadia Code", ui-monospace, monospace;
+}
+
+.dark {
+  /* Dark mode — Tangaroa bg, Keppel/Safira accents */
+  --slides-bg: var(--lojhan-tangaroa);
+  --slides-surface: #1a2d3d;
+  --slides-border: var(--lojhan-safira);
+  --slides-text: var(--lojhan-lavanda);
+  --slides-muted: #7aabbb;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+.slidev-layout {
+  font-family: var(--slides-font-sans);
+  color: var(--slides-text);
+  background-color: var(--slides-bg);
+}
+
+/* ── Cover layout ───────────────────────────────────────────────────── */
+/* Dark: Tangaroa bg + Keppel left-border accent strip */
+.slidev-layout.cover,
+.slidev-layout.intro {
+  background: var(--lojhan-tangaroa);
+  color: var(--lojhan-lavanda);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 3.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Decorative circuit-board grid — subtle dot pattern referencing the brand story */
+.slidev-layout.cover::before,
+.slidev-layout.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(86, 174, 158, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* Keppel gradient stripe on the left */
+.slidev-layout.cover::after,
+.slidev-layout.intro::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+}
+
+.slidev-layout.cover h1,
+.slidev-layout.intro h1 {
+  font-family: var(--slides-font-heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--lojhan-lavanda);
+}
+
+.slidev-layout.cover h2,
+.slidev-layout.intro h2 {
+  font-family: var(--slides-font-sans);
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--lojhan-keppel);
+  margin-top: 0.5rem;
+}
+
+/* ── Section divider layout ─────────────────────────────────────────── */
+/* Safira bg (dark navy) with Keppel left accent */
+.slidev-layout.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--lojhan-safira);
+  color: var(--lojhan-lavanda);
+  border-left: 6px solid var(--lojhan-keppel);
+  padding: 2rem 3rem;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.slidev-layout.section h1 {
+  font-family: var(--slides-font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--lojhan-keppel);
+}
+
+/* ── Default / content slides ───────────────────────────────────────── */
+.slidev-layout.default {
+  padding: 1.75rem 3rem;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.slidev-layout.default h1 {
+  font-family: var(--slides-font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--slides-border);
+  color: var(--lojhan-safira);
+}
+
+.dark .slidev-layout.default h1 {
+  color: var(--lojhan-keppel);
+  border-bottom-color: var(--slides-border);
+}
+
+/* ── Typography ─────────────────────────────────────────────────────── */
+h1,
+h2,
+h3 {
+  font-family: var(--slides-font-heading);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  color: var(--lojhan-safira);
+}
+
+.dark h2 {
+  color: var(--lojhan-keppel);
+}
+
+p,
+li {
+  font-family: var(--slides-font-sans);
+  line-height: 1.7;
+}
+
+code,
+pre {
+  font-family: var(--slides-font-mono);
+}
+
+/* inline code */
+:not(pre) > code {
+  background: color-mix(in srgb, var(--lojhan-keppel) 14%, transparent);
+  color: var(--lojhan-keppel);
+  padding: 0.1em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.88em;
+}
+
+.dark :not(pre) > code {
+  background: color-mix(in srgb, var(--lojhan-keppel) 20%, transparent);
+  color: var(--lojhan-keppel);
+}
+
+/* ── Links ──────────────────────────────────────────────────────────── */
+a {
+  color: var(--lojhan-keppel);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--lojhan-safira);
+}
+
+/* ── Footer component ───────────────────────────────────────────────── */
+.slides-footer {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-family: var(--slides-font-sans);
+  color: var(--slides-muted);
+  opacity: 0.7;
+}
+
+/* On dark cover/section slides the footer should be light */
+.slidev-layout.cover .slides-footer,
+.slidev-layout.intro .slides-footer,
+.slidev-layout.section .slides-footer {
+  color: color-mix(in srgb, var(--lojhan-lavanda) 60%, transparent);
+  opacity: 1;
+}
+
+/* ── v-click animations ─────────────────────────────────────────────── */
+.slidev-vclick-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slidev-vclick-prior {
+  opacity: 0.35;
+}
+

@@ -1,0 +1,19 @@
+{
+  "name": "slides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Slidev monorepo — each folder in presentations/ is a slide deck",
+  "scripts": {
+    "dev": "node scripts/run.js dev",
+    "build": "node scripts/run.js build",
+    "export": "node scripts/run.js export",
+    "new": "node scripts/new.js",
+    "dev:all": "pnpm --filter './presentations/**' --parallel dev",
+    "build:all": "pnpm --filter './presentations/**' --parallel build"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "vue-demi"]
+  },
+  "license": "ISC"
+}
